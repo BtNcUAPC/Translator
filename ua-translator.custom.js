@@ -149,17 +149,19 @@
         document.documentElement.style.opacity = "";
     }
 
-    fetch("https://cdn.jsdelivr.net/gh/BtNcUAPC/Dictionary@main/dict.json")
-        .then(response => response.json())
-        .then(data => {
-            dict = data;
-            dictLoaded = true;
-            tryStart();
-        })
-        .catch(() => {
-            document.documentElement.style.opacity = "";
-        });
-
+fetch("https://cdn.jsdelivr.net/gh/BtNcUAPC/Dictionary@main/dict.json")
+    .then(response => response.json())
+    .then(data => {
+        dict = data;
+        dictLoaded = true;
+        tryStart();
+    })
+    .catch(() => {
+        dict = {};
+        dictLoaded = true;
+        tryStart();
+    });
+    
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", tryStart);
     } else {
