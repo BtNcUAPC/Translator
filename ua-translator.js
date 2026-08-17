@@ -1,5 +1,4 @@
 // ==UserScript==
-
 // @name         xCloud UA Translator
 // @namespace    https://github.com/btncua
 // @version      1.0.0
@@ -10,7 +9,6 @@
 // @grant        GM_xmlhttpRequest
 // @connect      raw.githubusercontent.com
 // @description
-
 // ==/UserScript==
 
 (function () {
@@ -178,22 +176,24 @@
         onReady();
     }
 
-    GM_xmlhttpRequest({
-        method: "GET",
-        url: "https://raw.githubusercontent.com/BtNcUAPC/Dictionary/main/dict.json",
+GM_xmlhttpRequest({
+    method: "GET",
+    url: "https://raw.githubusercontent.com/BtNcUAPC/Dictionary/main/dict.json",
 
-        onload(response) {
-            try {
-                dict = JSON.parse(response.responseText);
-                startWhenReady();
-            } catch {
-                document.documentElement.style.opacity = "";
-            }
-        },
-
-        onerror() {
-            document.documentElement.style.opacity = "";
+    onload(response) {
+        try {
+            dict = JSON.parse(response.responseText);
+            startWhenReady();
+        } catch {
+            dict = {};
+            startWhenReady();
         }
-    });
+    },
+
+    onerror() {
+        dict = {};
+        startWhenReady();
+    }
+});
 
 })();
